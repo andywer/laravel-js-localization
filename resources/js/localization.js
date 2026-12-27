@@ -15,7 +15,13 @@
      * @return {String} The input message with all replacements applied.
      */
     var applyReplacements = function (message, replacements) {
-        for (var replacementName in replacements) {
+        // Replace :total before :to when one name is a prefix of another.
+        var names = Object.keys(replacements).sort(function (a, b) {
+            return b.length - a.length;
+        });
+
+        for (var i = 0; i < names.length; i++) {
+            var replacementName = names[i];
             var replacement = String(replacements[replacementName]);
 
             // 'welcome' => 'Welcome, :name' => 'Welcome, dayle'
